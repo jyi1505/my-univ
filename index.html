@@ -2701,7 +2701,7 @@ function ruralInfoHTML(){
 const ORDER=['intro','form','loading','result','mock','mres','mfin']; let scr='intro';
 function replayIntro(){ document.querySelectorAll('#intro *').forEach(e=>{ e.style.animation='none'; void e.offsetHeight; e.style.animation=''; }); }
 /* ===== 새 버전 자동 확인 (같은 주소에 새로 올리면 앱이 알아서 받아요) ===== */
-const BUILD='1796001387'; let updPending=false;
+const BUILD='1796001928'; let updPending=false;
 async function checkUpdate(){
   if(BUILD==='__BUILD__'||!/^https?:/.test(location.protocol)) return;
   try{ const r=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}); const t=await r.text(); const m=t.match(/const BUILD='([^']+)'/);
@@ -3224,19 +3224,20 @@ const mkViewAt=(r,k)=>r.st==='first'?'first':r.st==='fail'?'fail':(r.admitK&&r.a
 const mkView=r=>mkViewAt(r,MK.round);
 const mkAcc=r=>{ const v=mkView(r); return v==='first'||v==='add'; };
 const MK_TXT={first:'최초합격',wait:'',add:'추가합격',fail:'불합격'};
+const mkPos=r=>r.rank-(MK.round?r.reach[Math.min(MK.round,6)-1]:0);
 function mkSub(r,v){
   const cosmic=r.p<.15, k=MK.round, rc=k?r.reach[Math.min(k,6)-1]:0;
   if(v==='first') return cosmic?`🚀 우주상향! 확률 ${f1(r.p*100)}%를 뚫었어요`:'축하해요! 바로 합격이에요';
-  if(v==='wait') return k?(rc?`${rc}번까지 올라왔어요`:'아직 순번이 안 올라왔어요'):'추가합격을 기다려요';
+  if(v==='wait') return k?(rc?`예비 ${r.rank}번에서 ${rc}칸 올라왔어요`:'아직 순번이 안 올라왔어요'):'추가합격을 기다려요';
   if(v==='add') return cosmic?`🚀 우주상향! ${r.admitK}차에 예비 ${r.rank}번 합격`:`${r.admitK}차에 예비 ${r.rank}번 합격!`;
-  if(r.st==='wait'){ const f=r.reach[5]; return f?`예비 ${r.rank}번 · ${f}번까지 올라가고 마감`:`예비 ${r.rank}번 · 순번이 오지 않았어요`; }
+  if(r.st==='wait'){ const f=r.reach[5]; return f?`예비 ${r.rank}번에서 ${r.rank-f}번까지 올라가고 마감`:`예비 ${r.rank}번 · 순번이 오지 않았어요`; }
   return '아쉽지만 이번엔 어려웠어요';
 }
 function renderRes(){
   const tok=++MK.tok, k=MK.round;
   const cards=MK.res.map(r=>{ const v=mkView(r), mt=uMeta(r.id), rev=k===0||(r.st==='wait'&&mkViewAt(r,k-1)==='wait');
     return `<div class="mk-res glass ${rev?'hid':'show st-'+v}" data-g="${r.g}" data-v="${v}" style="--rc:${mt.c[0]};--rt:${mt.c[2]}"><span class="mk-gun">${r.g}군</span>${badge(r.id,'l',r.u)}<div class="mk-un">${esc(r.u)}</div><div class="mk-dn">${esc(r.dept)}</div>
-      <div class="rv"><div class="rv-lock"><i></i>${k?`${k}차 추합 확인 중…`:'발표 확인 중…'}</div><div class="rv-out"><b>${v==='wait'?`예비 ${r.rank}번`:MK_TXT[v]}</b><small>${esc(mkSub(r,v))}</small></div></div></div>`; }).join('');
+      <div class="rv"><div class="rv-lock"><i></i>${k?`${k}차 추합 확인 중…`:'발표 확인 중…'}</div><div class="rv-out"><b>${v==='wait'?`예비 ${mkPos(r)}번`:MK_TXT[v]}</b><small>${esc(mkSub(r,v))}</small></div></div></div>`; }).join('');
   const tag=k===0?'📣 합격자 발표':k>=6?'🏁 최종 결과':`📣 추가합격 ${k}차 / 6차`, ttl=k===0?'결과가 나왔어요':k>=6?'추가합격까지 모두 발표됐어요':`${k}차 추가합격이 발표됐어요`;
   $('mrBody').innerHTML=`<div class="mk-head"><div class="mk-tag">${tag}</div><h1>${ttl}</h1></div>
    <div class="mk-slots mk-n${MK.res.length}">${cards}</div><div class="mk-act" id="mrAct"></div>`;
@@ -3252,7 +3253,7 @@ function mrActions(){
   let h='';
   if(acc.length){ document.querySelectorAll('#mrBody .mk-res').forEach(el=>{ if(acc.some(r=>r.g===el.dataset.g)) el.classList.add('pickable'); });
     const note=waiting?(acc.length>1?'입학할 곳을 눌러 고르거나, 추가합격을 더 기다려 봐요':'지금 입학하거나, 추가합격을 더 기다려 봐요'):(acc.length>1?'합격한 곳 중 입학할 곳을 눌러 골라요':'입학을 확정해 볼까요?');
-    h=`<div class="mk-note">${note}</div><button class="go" id="mrEnroll" disabled>입학할 곳을 골라요</button>${waiting?`<button class="ghost" id="mrFinal">${nxt}</button>`:`<button class="ghost" id="mrAgain">다시 지원하기</button>`}`; }
+    h=`<div class="mk-note">${note}</div><button class="go" id="mrEnroll" disabled>입학할 곳을 골라요</button>${waiting?`<button class="go" id="mrFinal">${nxt}</button>`:`<button class="go" id="mrAgain">다시 지원하기</button>`}`; }
   else if(waiting) h=`<div class="mk-note">예비 번호를 받은 곳이 있어요. 추가합격을 기다려 볼까요?</div><button class="go" id="mrFinal">${nxt}</button><button class="ghost" id="mrRe">재수하기</button>`;
   else h=`<div class="mk-note">이번엔 모두 불합격이에요… 😢</div><button class="go" id="mrNext">다음</button>`;
   $('mrAct').innerHTML=h; $('mrAct').classList.add('on'); mrSel();
