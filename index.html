@@ -1321,13 +1321,15 @@ body[data-scr=mock] #sky,body[data-scr=mres] #sky,body[data-scr=mfin]:not([data-
 }
 
 /* 사용방법 STEP 1: 홈 화면 추가 안내 */
-#tut .pwa{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:2.2%;padding:4%;background:radial-gradient(circle at 50% 30%,#1c2f8a,#070a22 75%);font-size:clamp(.8rem,1.65vw,1.4rem)}
-#tut .pw-c{flex:1;display:flex;flex-direction:column;align-items:center;gap:.6em;text-align:center;min-width:0}
+#tut .pwa{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:2.2%;padding:4%;background:radial-gradient(circle at 50% 30%,#1c2f8a,#070a22 75%);font-size:clamp(.7rem,1.45vw,1.25rem)}
+#tut .pw-c{flex:1 1 0;display:flex;flex-direction:column;align-items:center;gap:.6em;text-align:center;min-width:0}
 #tut .pw-c b{font-size:1.05em}#tut .pw-c small{opacity:.7;font-size:.8em}
-#tut .pw-a{font-size:2.4em;opacity:.6;line-height:1;margin-top:-1.2em}
+#tut .pw-a{flex:0 0 auto;font-size:2em;opacity:.6;line-height:1;margin-top:-2.4em}
 #tut .pw-i{width:4.6em;height:4.6em;padding:1.1em;border-radius:1.2em;background:#fff;color:#1b5bff;box-shadow:0 0 0 .2em #ff3b4e,0 0 1.6em #ff3b4e}
-#tut .pw-r{display:flex;align-items:center;gap:.5em;padding:.8em .8em;font-size:.88em;border-radius:1em;background:#fff;color:#111;font-weight:800;box-shadow:0 0 0 .2em #ff3b4e,0 0 1.6em #ff3b4e;white-space:nowrap}
+#tut .pw-r{display:flex;align-items:center;gap:.4em;padding:.7em .6em;font-size:.72em;border-radius:1em;background:#fff;color:#111;font-weight:800;box-shadow:0 0 0 .2em #ff3b4e,0 0 1.6em #ff3b4e;white-space:nowrap}
 #tut .pw-r span{display:inline-flex;width:1.7em;height:1.7em;border:.12em solid #111;border-radius:.4em;align-items:center;justify-content:center;font-size:.9em}
+#tut .pw-m{display:flex;align-items:center;gap:.5em;padding:.7em .8em;border-radius:1em;background:#fff;color:#111;font-weight:800;font-size:.8em;white-space:nowrap}
+#tut .pw-m i{font-style:normal;display:inline-flex;width:1.9em;height:1.9em;border-radius:50%;background:#ff3b4e;color:#fff;align-items:center;justify-content:center;box-shadow:0 0 0 .18em #fff,0 0 1.2em #ff3b4e;font-size:1.1em;line-height:1}
 #tut .pw-ic{position:relative;width:4.8em;height:4.8em;border-radius:1.1em;background:#fff;box-shadow:0 .5em 1.4em rgba(0,0,0,.5);overflow:hidden;display:flex;align-items:flex-end;justify-content:center;gap:.28em;padding:0 .7em .8em}
 #tut .pw-ic i{display:block;width:.9em;border-radius:.3em}
 #tut .pw-ic i:nth-child(1){height:1.3em;background:#19b887}#tut .pw-ic i:nth-child(2){height:2em;background:#ec3b66}#tut .pw-ic i:nth-child(3){height:2.8em;background:#2b66f0}
@@ -2732,7 +2734,7 @@ function ruralInfoHTML(){
 const ORDER=['intro','form','loading','result','mock','mres','mfin']; let scr='intro';
 function replayIntro(){ document.querySelectorAll('#intro *').forEach(e=>{ e.style.animation='none'; void e.offsetHeight; e.style.animation=''; }); }
 /* ===== 새 버전 자동 확인 (같은 주소에 새로 올리면 앱이 알아서 받아요) ===== */
-const BUILD='1796281050'; let updPending=false;
+const BUILD='1796297380'; let updPending=false;
 async function checkUpdate(){
   if(BUILD==='__BUILD__'||!/^https?:/.test(location.protocol)) return;
   try{ const r=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}); const t=await r.text(); const m=t.match(/const BUILD='([^']+)'/);
@@ -3342,7 +3344,7 @@ function mkBind(){
 /* ============ 사용방법 ============ */
 const tutSrc=n=>LOGO_DATA['tut_'+n];
 const TUT=[
- {html:`<div class="pwa"><div class="pw-c"><div class="pw-i"><svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="M8 7l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg></div><b>① 공유 버튼</b><small>Safari 주소창 옆</small></div><div class="pw-a">›</div><div class="pw-c"><div class="pw-r"><span>＋</span>홈 화면에 추가</div><b>② 눌러서 추가</b><small>이름은 그대로 두고 추가</small></div><div class="pw-a">›</div><div class="pw-c"><div class="pw-ic"><i></i><i></i><i></i><u>★</u></div><b>③ 앱처럼 실행</b><small>PANORAMA</small></div></div>`,ar:1.464,t:'앱으로 만들어 쓰는 걸 추천해요',d:'<b>Safari</b>에서 공유 버튼 → <b>홈 화면에 추가</b>를 눌러 앱으로 만들어 쓰는 걸 추천해요. 주소창 없이 <b>전체 화면</b>으로 열리고, 인터넷이 없어도 실행돼요.',r:[],l:[]},
+ {html:`<div class="pwa"><div class="pw-c"><div class="pw-m"><span>링크</span><i>⋯</i></div><b>① Safari로<br>열기</b><small>⋯ 메뉴에서 선택</small></div><div class="pw-a">›</div><div class="pw-c"><div class="pw-i"><svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="M8 7l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg></div><b>② 공유<br>버튼</b><small>Safari 주소창 옆</small></div><div class="pw-a">›</div><div class="pw-c"><div class="pw-r"><span>＋</span>홈 화면에 추가</div><b>③ 눌러서<br>추가</b><small>이름 그대로</small></div><div class="pw-a">›</div><div class="pw-c"><div class="pw-ic"><i></i><i></i><i></i><u>★</u></div><b>④ 앱처럼<br>실행</b><small>PANORAMA</small></div></div>`,ar:1.464,t:'Safari로 열어서 앱으로 쓰는 걸 추천해요',d:'카톡·인스타로 받은 링크는 앱 안 브라우저에서 열려서 <b>홈 화면에 추가가 안 돼요</b>. 먼저 <b>Safari로 열고</b>, 공유 버튼 → <b>홈 화면에 추가</b>를 눌러 앱으로 만들어 쓰는 걸 추천해요. 주소창 없이 <b>전체 화면</b>으로 열리고, 인터넷이 없어도 실행돼요.',r:[],l:[]},
  {img:1,ar:1.464,t:'학년과 월 고르기',d:'맨 위에서 내가 본 <b>모의고사의 학년·월</b>을 눌러요. 그 시험의 점수 변환표로 계산해요.',
   r:[{x:10,y:1.2,w:51,h:7.5}],l:[{x:36,y:16,s:'여기서 학년 · 월 선택!'}]},
  {img:1,ar:1.464,t:'점수 입력하기',d:'국어·수학·영어·한국사·탐구 <b>6과목 점수</b>를 넣어요. 숫자를 직접 쓰거나 <b>－ ＋</b> 버튼으로 바꿔도 돼요.',
