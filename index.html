@@ -1340,6 +1340,13 @@ body[data-scr=mock] #sky,body[data-scr=mres] #sky,body[data-scr=mfin]:not([data-
 #tut .pw-ic i{display:block;width:.9em;border-radius:.3em}
 #tut .pw-ic i:nth-child(1){height:1.3em;background:#19b887}#tut .pw-ic i:nth-child(2){height:2em;background:#ec3b66}#tut .pw-ic i:nth-child(3){height:2.8em;background:#2b66f0}
 #tut .pw-ic u{position:absolute;right:.55em;top:.25em;text-decoration:none;color:#ffc400;font-size:1.1em}
+
+/* ===== 폰 차단: 패드(태블릿) 전용 ===== */
+#nopad{position:fixed;inset:0;z-index:2147483000;background:radial-gradient(circle at 50% 30%,#1b2d86,#070b1a 70%);color:#fff;display:none;align-items:center;justify-content:center;flex-direction:column;gap:14px;text-align:center;padding:24px;font-family:'Pretendard Variable','Pretendard','Noto Sans KR',system-ui,sans-serif;line-height:1.6;font-size:16px}
+#nopad .np-i{font-size:54px;line-height:1}
+#nopad b{font-size:22px;display:block;margin-bottom:6px}
+#nopad small{display:block;opacity:.75;font-size:14px}
+@media (pointer:coarse) and ((orientation:portrait) and (max-width:560px)),(pointer:coarse) and ((orientation:landscape) and (max-height:560px)){#nopad{display:flex}#rot{display:none!important}}
 </style>
 </head>
 <body data-scr="intro" class="booting">
@@ -1509,6 +1516,7 @@ if('serviceWorker' in navigator && /^https?:/.test(location.protocol)){ window.a
 <!-- 자료 현황 -->
 <div id="info"><div class="sheet"><div class="sh"><b>자료 현황 · 계산 방식</b><button id="infoClose">닫기</button></div><div class="sb" id="infoBody"></div></div></div>
 
+<div id="nopad" role="alert"><div class="np-i">📱🚫</div><div><b>패드(태블릿) 전용 앱이에요</b>휴대폰에서는 화면이 잘려서 사용할 수 없어요.<small>패드를 가로로 놓고 열어 주세요</small></div></div>
 <div id="rot"><div class="ic2">⟳</div><div>패드를 <b>가로</b>로 돌려서 써 주세요</div></div>
 <noscript>이 앱은 자바스크립트가 필요해요.</noscript>
 
@@ -2740,7 +2748,7 @@ function ruralInfoHTML(){
 const ORDER=['intro','form','loading','result','mock','mres','mfin']; let scr='intro';
 function replayIntro(){ document.querySelectorAll('#intro *').forEach(e=>{ e.style.animation='none'; void e.offsetHeight; e.style.animation=''; }); }
 /* ===== 새 버전 자동 확인 (같은 주소에 새로 올리면 앱이 알아서 받아요) ===== */
-const BUILD='1796349233'; let updPending=false;
+const BUILD='1796971501'; let updPending=false;
 async function checkUpdate(){
   if(BUILD==='__BUILD__'||!/^https?:/.test(location.protocol)) return;
   try{ const r=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}); const t=await r.text(); const m=t.match(/const BUILD='([^']+)'/);
